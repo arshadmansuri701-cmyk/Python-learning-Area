@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Python Learning Area \u2013 30 Day Challenge",
+  "short_name": "Python 30D",
+  "description": "Learn Python with a 30-day beginner plan, daily tasks, code notes and solutions.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

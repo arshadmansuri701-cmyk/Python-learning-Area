@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+ <meta name="description" content="A 30-day beginner Python learning tracker with lessons, coding challenges, progress and solutions.">
+ <link rel="manifest" href="manifest.webmanifest">
+ <link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Python Learning Area — 30 Day Challenge</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263c;--text:#edf3ff;--muted:#9fb0c9;--line:#293a55;--accent:#69d5b1;--blue:#8bb8ff;--yellow:#ffd479;--red:#ff9292}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2e,#080e19 70%);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:25px 18px 20px;max-width:1000px;margin:auto} .eyebrow{color:var(--accent);font-weight:700;letter-spacing:1.5px;font-size:12px}
+h1{font-size:clamp(27px,6vw,40px);line-height:1.12;margin:8px 0}h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:0 0 6px}
+p{margin:7px 0;color:var(--muted)}.hero{background:linear-gradient(130deg,#1a3450,#14233a);border:1px solid #31516d;border-radius:22px;padding:18px;margin-top:18px}
+.wrap{max-width:1000px;margin:auto;padding:0 14px 40px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat strong{display:block;font-size:24px;color:var(--accent)}.stat span{color:var(--muted);font-size:12px}
+.progress{height:10px;background:#26364d;border-radius:20px;overflow:hidden;margin-top:10px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--blue));transition:width .2s}
+nav{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:#0b1220;z-index:3}
+nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 14px;font-weight:650;white-space:nowrap;cursor:pointer}
+nav button.active,.btn.primary{background:var(--accent);color:#082018;border-color:var(--accent)}
+.view{display:none}.view.active{display:block}
+.week-title{color:var(--blue);font-size:13px;font-weight:750;margin:20px 2px 9px;letter-spacing:.5px}
+.day{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-bottom:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.day.done{border-color:#397c69;background:#102b2a}.day small{color:var(--muted)}.day-title{font-weight:750}.day-actions{display:flex;gap:7px;align-items:center}
+.check{width:22px;height:22px;accent-color:var(--accent)}
+.tag{font-size:11px;color:var(--yellow);font-weight:700}
+button:focus,input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:2px}
+.lesson-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.challenge{border-left:3px solid var(--yellow);padding:10px 13px;background:#292719;border-radius:0 12px 12px 0;margin:14px 0}
+textarea{width:100%;min-height:110px;background:#08111e;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;font:13px/1.5 ui-monospace,monospace;resize:vertical}
+input[type=text]{width:100%;background:#08111e;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px}
+.solution{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#0c1727}
+.solution pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#07101b;padding:12px;border-radius:9px;color:#b9e7d8}
+.muted{color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.routine li{margin:7px 0;color:var(--muted)}.pill{display:inline-block;background:#20364b;color:var(--blue);padding:4px 9px;border-radius:30px;font-size:11px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(min-width:700px){.day-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.day{margin:0}.stats{max-width:600px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">YOUR PERSONAL CODING DASHBOARD</div>
+ <h1>🐍 Python Learning Area</h1>
+ <p>30-Day Beginner Challenge · Pydroid 3 · 30 minutes/day · Easy Hinglish</p>
+ <div class="hero">
+  <div class="pill">YOUR GOAL: SOFTWARE ENGINEER</div>
+  <h2 style="margin-top:10px">Small steps. Real coding. Daily progress.</h2>
+  <p>Har din lesson padho, Pydroid 3 mein khud code likho, challenge try karo aur complete hone par tick lagao.</p>
+  <div class="progress"><div class="bar" id="mainBar"></div></div>
+  <p id="progressText">0 / 30 days completed</p>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="doneCount">0</strong><span>Days completed</span></div>
+  <div class="stat"><strong id="percent">0%</strong><span>Overall progress</span></div>
+  <div class="stat"><strong id="streak">0</strong><span>Days marked done</span></div>
+ </div>
+</header>
+<div class="wrap">
+<nav>
+ <button class="active" data-tab="dashboard">Dashboard</button>
+ <button data-tab="tracker">30-Day Tracker</button>
+ <button data-tab="lesson">Today's Lesson</button>
+ <button data-tab="solutions">Solutions</button>
+</nav>
+
+<section class="view active" id="dashboard">
+ <div class="card">
+  <h2>👋 Welcome, Python learner!</h2>
+  <p>Start with Day 1. Tumhara current focus hai <b>print()</b>. Ek din mein sirf ek topic—jaldi karne ki zaroorat nahi.</p>
+  <div class="row"><button class="btn primary" onclick="openLesson(1)">Start Day 1</button><button class="btn" onclick="showTab('tracker')">View all tasks</button></div>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h2>⏰ Daily 30-minute routine</h2>
+  <ul class="routine"><li><b>5 min</b> — Previous lesson revision</li><li><b>10 min</b> — Learn a new topic</li><li><b>10 min</b> — Practical coding in Pydroid 3</li><li><b>5 min</b> — Homework without looking at examples</li></ul>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h2>📌 Learning rules</h2>
+  <p>Try independently first. Hints are available in the Solutions tab; full solutions are hidden until you choose to reveal them. Paste your code in the lesson notes to keep it here on this device.</p>
+ </div>
+</section>
+
+<section class="view" id="tracker">
+ <h2>📅 Your 30-day task tracker</h2><p>Task complete karne ke baad checkbox tick karo. Progress automatically save hoti hai isi browser/device mein.</p>
+ <div id="dayList"></div>
+</section>
+
+<section class="view" id="lesson">
+ <div class="card">
+  <div class="lesson-head"><div><div class="tag" id="lessonWeek">WEEK 1</div><h2 id="lessonTitle">Day 1: print()</h2></div><span class="pill" id="lessonStatus">NOT STARTED</span></div>
+  <p id="lessonExplain"></p>
+  <div class="challenge"><b>🎯 Today's coding challenge</b><p id="lessonTask" style="color:#f5e8bc"></p></div>
+  <h3>🧑‍💻 Your code / notes</h3><p>Apna code yahan paste ya type karke save kar sakte ho. Run karne ke liye Pydroid 3 use karo.</p>
+  <textarea id="codeNotes" placeholder="Yahan apna code likho..."></textarea>
+  <div class="row"><button class="btn primary" onclick="saveNotes()">Save my code</button><button class="btn" onclick="markCurrent()">Mark day complete ✓</button></div>
+  <p id="saveMsg" aria-live="polite"></p>
+  <div class="row"><button class="btn" onclick="changeDay(-1)">← Previous day</button><button class="btn" onclick="changeDay(1)">Next day →</button></div>
+ </div>
+</section>
+
+<section class="view" id="solutions">
+ <h2>💡 Hints & Solutions Library</h2>
+ <p>Har din ka hint pehle dekho. Full solution tabhi kholo jab tum khud try kar chuke ho. Solution dekhne ke baad code ko samajhkar dobara bina copy kiye likhna.</p>
+ <div id="solutionList"></div>
+</section>
+<footer>Made for your 30-day Python journey · Progress is saved locally on this device.</footer>
+</div>
+<script>
+const days = [
+["Python Fundamentals","print()","print() ka use screen par text, numbers aur calculation ka result dikhane ke liye hota hai. Example: print('Hello') screen par Hello dikhata hai.","Pydroid 3 mein ek program likho jo tumhara naam, age aur 'I want to become a software engineer' alag-alag lines mein print kare.","print('Hello, Python!')"],
+["Python Fundamentals","Variables","Variable ek naam wala box hai jisme value store hoti hai. Example: name = 'Arshad'. Phir print(name) se value dikhegi.","name, age aur city naam ke variables banao. Unki values set karke print karo.","name = 'Arshad'\nage = 15\ncity = 'Mumbai'\nprint(name)\nprint(age)\nprint(city)"],
+["Python Fundamentals","Data Types","Python mein common data types: str (text), int (whole number), float (decimal), bool (True/False). type() se type check hota hai.","Ek string, integer, float aur boolean variable banao. Har variable ka type print karo.","name = 'Ali'\nage = 15\nheight = 5.5\nis_student = True\nprint(type(name))\nprint(type(age))\nprint(type(height))\nprint(type(is_student))"],
+["Python Fundamentals","input()","input() user se keyboard ke through information leta hai. input() ka result default roop se text (str) hota hai.","User se naam input lo aur 'Hello, naam' print karo.","name = input('Enter your name: ')\nprint('Hello,', name)"],
+["Python Fundamentals","Mathematical Operators","+ addition, - subtraction, * multiplication, / division, // floor division, % remainder aur ** power ke liye hota hai.","Do numbers lo aur unka addition, subtraction, multiplication aur division print karo.","a = 12\nb = 4\nprint(a + b)\nprint(a - b)\nprint(a * b)\nprint(a / b)"],
+["Python Fundamentals","Type Conversion","int(), float() aur str() ek value ko doosre data type mein convert karte hain. input() se number mile to calculation se pehle int() lagao.","User se do whole numbers input lo, unka sum print karo.","a = int(input('First number: '))\nb = int(input('Second number: '))\nprint('Sum =', a + b)"],
+["Python Fundamentals","Mini Project – Simple Calculator","Calculator mein input(), type conversion, operators aur print() ek saath use honge.","Do numbers input lo aur unka +, -, * ya / result print karne wala simple calculator banao.","a = float(input('First number: '))\nb = float(input('Second number: '))\nprint('Addition:', a + b)\nprint('Subtraction:', a - b)\nprint('Multiplication:', a * b)\nif b != 0:\n    print('Division:', a / b)\nelse:\n    print('Cannot divide by zero')"],
+["Logic Building","Comparison Operators","== equal, != not equal, > greater, < smaller, >= greater/equal, <= smaller/equal. Result True ya False hota hai.","Do numbers compare karo aur ==, >, < ke results print karo.","a = 10\nb = 7\nprint(a == b)\nprint(a > b)\nprint(a < b)"],
+["Logic Building","If Statements","if tab code chalata hai jab condition True ho. Indentation (spaces) zaroori hai.","Age variable banao. Agar age 18 ya usse zyada ho to 'Adult' print karo.","age = 18\nif age >= 18:\n    print('Adult')"],
+["Logic Building","If-Else","if condition True ho to if block, warna else block run hota hai.","Number input lo aur batao number even hai ya odd.","number = int(input('Enter a number: '))\nif number % 2 == 0:\n    print('Even')\nelse:\n    print('Odd')"],
+["Logic Building","Elif","elif ka matlab 'else if' hai. Multiple conditions ko order mein check karta hai.","Marks input lo. 80+ par A, 60+ par B, warna C print karo.","marks = int(input('Marks: '))\nif marks >= 80:\n    print('A')\nelif marks >= 60:\n    print('B')\nelse:\n    print('C')"],
+["Logic Building","Logical Operators","and: dono conditions True; or: kam se kam ek True; not: result ulta karta hai.","Check karo age 13 ya zyada AND age 18 se kam hai ya nahi.","age = 15\nprint(age >= 13 and age < 18)"],
+["Logic Building","For Loops","for loop kisi sequence ke items par ya fixed range mein repeat karta hai. range(5) numbers 0 se 4 deta hai.","for loop se 1 se 10 tak numbers print karo.","for number in range(1, 11):\n    print(number)"],
+["Logic Building","While Loops","while loop tab tak repeat hota hai jab tak condition True ho. Loop ke andar variable update karna na bhoolein.","while loop se 1 se 5 tak numbers print karo.","number = 1\nwhile number <= 5:\n    print(number)\n    number += 1"],
+["Intermediate Python","Strings","String text hoti hai. Indexing, len(), upper(), lower() aur strip() useful string operations hain.","Ek naam string banao aur uski length, uppercase aur lowercase print karo.","name = 'Python Learner'\nprint(len(name))\nprint(name.upper())\nprint(name.lower())"],
+["Intermediate Python","Lists","List ek ordered, changeable collection hai. Example: fruits = ['apple', 'mango']. append() item add karta hai.","Apni 5 favourite items ki list banao, ek item append karo aur list print karo.","items = ['book', 'pen', 'phone']\nitems.append('laptop')\nprint(items)"],
+["Intermediate Python","Tuples","Tuple ordered collection hai, lekin create hone ke baad change nahi hota. Parentheses use kar sakte ho.","3 favourite colours ka tuple banao aur first aur last item print karo.","colours = ('blue', 'green', 'black')\nprint(colours[0])\nprint(colours[-1])"],
+["Intermediate Python","Dictionaries","Dictionary key-value pairs store karti hai. Example: student = {'name': 'Ali', 'age': 15}.","Student dictionary banao jisme name, age aur class ho. Har value print karo.","student = {'name': 'Ali', 'age': 15, 'class': 10}\nprint(student['name'])\nprint(student['age'])\nprint(student['class'])"],
+["Intermediate Python","Sets","Set unique items store karta hai; duplicate values automatically remove ho jaati hain.","Duplicate numbers wali list ko set mein convert karke print karo.","numbers = [1, 2, 2, 3, 3, 4]\nunique_numbers = set(numbers)\nprint(unique_numbers)"],
+["Intermediate Python","Functions","Function reusable code block hai. def se banta hai; function ko naam ke saath parentheses laga kar call karte hain.","greet naam ka function banao jo naam input argument le aur greeting print kare.","def greet(name):\n    print('Hello,', name)\n\ngreet('Arshad')"],
+["Intermediate Python","Revision Project","Ab tak ke variables, input, conditions, loops, lists aur functions ko mila kar project banao.","Student report card banao: naam aur 3 subject marks lo, total aur average calculate karke print karo.","name = input('Student name: ')\nm1 = int(input('Subject 1: '))\nm2 = int(input('Subject 2: '))\nm3 = int(input('Subject 3: '))\ntotal = m1 + m2 + m3\naverage = total / 3\nprint('Student:', name)\nprint('Total:', total)\nprint('Average:', average)"],
+["Project Building","Function Practice","Functions ko parameters aur return ke saath practice karo. return result ko caller ko wapas deta hai.","add(a, b) function banao jo dono numbers ka sum return kare.","def add(a, b):\n    return a + b\n\nanswer = add(5, 7)\nprint(answer)"],
+["Project Building","Modules","Module Python code ka reusable collection hai. import se built-in modules use kar sakte ho.","math module import karo aur 25 ka square root print karo.","import math\nprint(math.sqrt(25))"],
+["Project Building","Random Number Game","random module random values generate karta hai. randint(a, b) inclusive range se integer deta hai.","1 se 10 ke beech random number generate karke user ko dikhao.","import random\nnumber = random.randint(1, 10)\nprint('Random number:', number)"],
+["Project Building","Quiz Game","Quiz mein questions, user input aur if/else se score check hota hai.","Ek 2-question quiz banao aur har correct answer par score badhao.","score = 0\nanswer = input('Python file extension? ')\nif answer.lower() == '.py':\n    score += 1\nanswer = input('print() kya karta hai? ')\nif answer.lower() == 'output':\n    score += 1\nprint('Score:', score, '/ 2')"],
+["Project Building","File Handling","open() file kholta hai. 'w' write, 'r' read aur 'a' append ke liye hota hai. with block file safely close karta hai.","Pydroid 3 mein ek text file mein apna naam write karo, phir file read karke print karo.","with open('my_note.txt', 'w') as file:\n    file.write('My first Python file!')\n\nwith open('my_note.txt', 'r') as file:\n    print(file.read())"],
+["Project Building","Error Handling","try/except errors ko handle karte hain, taaki program achanak band na ho.","User se number input lo. Invalid input par friendly error message print karo.","try:\n    number = int(input('Enter a number: '))\n    print(number)\nexcept ValueError:\n    print('Please enter a valid whole number.')"],
+["Project Building","Number Guessing Game","Loop, condition aur random module milkar guessing game bana sakte hain.","Computer 1–10 ka number choose kare. User guess kare aur program correct/incorrect bataye.","import random\nsecret = random.randint(1, 10)\nguess = int(input('Guess 1 to 10: '))\nif guess == secret:\n    print('Correct!')\nelse:\n    print('Try again! Number was', secret)"],
+["Project Building","Final Project","Final project mein variables, input, conditions, loops aur functions ko combine karo.","Apni choice ka useful beginner project banao—jaise expense tracker, marks manager ya to-do list. Features aur code notes yahan save karo.","# Example: simple to-do list\ntasks = []\nwhile True:\n    task = input('Task (or q to quit): ')\n    if task.lower() == 'q':\n        break\n    tasks.append(task)\nprint('Your tasks:', tasks)"],
+["Project Building","Final Test and Revision","Aaj naye topic ki jagah revise karo. Har topic ka ek chhota code bina notes dekhe likho.","Print, variables, input, if/else, loop, list aur function par apna mini test lo. Jo topic mushkil lage use revise karo.","# Self-test starter\nprint('Python revision test')\n# Khud se 5 alag examples likho."]
+];
+const weekNames=["WEEK 1 — PYTHON FUNDAMENTALS","WEEK 2 — LOGIC BUILDING","WEEK 3 — INTERMEDIATE PYTHON","WEEK 4 — PROJECT BUILDING"];
+const hints=[
+"Hint: print() ke andar text ko quotes (' ') mein likho. Har print() apni line par output deta hai.",
+"Hint: variable ka naam = value. Text ko quotes mein rakho.",
+"Hint: type() ko har variable ke saath use karo.",
+"Hint: input('Prompt: ') se value lo; string ko comma ke saath print kar sakte ho.",
+"Hint: operators ko do numeric variables ke beech use karo.",
+"Hint: input() se aaye number par int() lagao.",
+"Hint: Pehle do values lo, phir har arithmetic operator ka result dikhao.",
+"Hint: Comparison ka result True ya False hota hai.",
+"Hint: if ke baad condition aur colon : lagao. Andar ka code indent karo.",
+"Hint: Even number ka remainder 2 se divide karne par 0 hota hai.",
+"Hint: Conditions ko sabse bade marks se chhote marks ki taraf check karo.",
+"Hint: and ke dono taraf conditions likho.",
+"Hint: range(1, 11) se 1 se 10 tak values milengi.",
+"Hint: Counter ko loop ke andar +1 karna zaroori hai.",
+"Hint: len(), upper() aur lower() try karo.",
+"Hint: list.append(item) se item add hota hai.",
+"Hint: Tuple indexing bhi list jaisi hoti hai; first index 0.",
+"Hint: Dictionary mein value ko uski key se access karo.",
+"Hint: set(your_list) duplicates hata deta hai.",
+"Hint: def greet(name): se function define karo.",
+"Hint: Total = marks ka sum; average = total / 3.",
+"Hint: Function ke andar return a + b use karo.",
+"Hint: import math likhkar math.sqrt(25) use karo.",
+"Hint: import random aur random.randint(1, 10).",
+"Hint: score = 0 se start karo aur correct answer par score += 1.",
+"Hint: with open('file.txt', 'w') as file: se write shuru karo.",
+"Hint: int(input(...)) ko try block mein rakho; except ValueError use karo.",
+"Hint: secret number random.randint(1, 10) se banao.",
+"Hint: Project ko chhote parts mein divide karo; pehle input aur data storage banao.",
+"Hint: Har topic se ek chhota example bina dekhe likho."
+];
+let currentDay=1;
+let completed=JSON.parse(localStorage.getItem('py30_completed')||'[]');
+let notes=JSON.parse(localStorage.getItem('py30_notes')||'{}');
+function saveState(){localStorage.setItem('py30_completed',JSON.stringify(completed));localStorage.setItem('py30_notes',JSON.stringify(notes));updateStats()}
+function updateStats(){let n=completed.length,p=Math.round(n/30*100);document.getElementById('doneCount').textContent=n;document.getElementById('percent').textContent=p+'%';document.getElementById('streak').textContent=n;document.getElementById('mainBar').style.width=p+'%';document.getElementById('progressText').textContent=n+' / 30 days completed'}
+function showTab(tab){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='tracker')renderTracker();if(tab==='solutions')renderSolutions()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function renderTracker(){let html='';for(let w=0;w<4;w++){html+=`<div class="week-title">${weekNames[w]}</div><div class="day-list">`;let start=w*7,end=Math.min(start+7,30);for(let i=start;i<end;i++){let d=i+1,done=completed.includes(d);html+=`<div class="day ${done?'done':''}"><div><div class="day-title">Day ${d}: ${days[i][1]}</div><small>${days[i][2].slice(0,82)}...</small></div><div class="day-actions"><input class="check" type="checkbox" aria-label="Complete day ${d}" ${done?'checked':''} onchange="toggleDay(${d},this.checked)"><button class="btn" onclick="openLesson(${d})">Open</button></div></div>`}html+='</div>'}document.getElementById('dayList').innerHTML=html}
+function toggleDay(d,checked){completed=checked?[...new Set([...completed,d])]:completed.filter(x=>x!==d);saveState();renderTracker();if(currentDay===d)updateLessonStatus()}
+function openLesson(d){currentDay=Math.max(1,Math.min(30,d));showTab('lesson');renderLesson()}
+function changeDay(delta){openLesson(currentDay+delta)}
+function renderLesson(){let x=days[currentDay-1],week=currentDay<=7?1:currentDay<=14?2:currentDay<=21?3:4;document.getElementById('lessonWeek').textContent=weekNames[week-1];document.getElementById('lessonTitle').textContent='Day '+currentDay+': '+x[1];document.getElementById('lessonExplain').textContent=x[2];document.getElementById('lessonTask').textContent=x[3];document.getElementById('codeNotes').value=notes[currentDay]||'';document.getElementById('saveMsg').textContent='';updateLessonStatus()}
+function updateLessonStatus(){let el=document.getElementById('lessonStatus');el.textContent=completed.includes(currentDay)?'COMPLETED':'NOT STARTED';el.style.color=completed.includes(currentDay)?'var(--accent)':'var(--yellow)'}
+function saveNotes(){notes[currentDay]=document.getElementById('codeNotes').value;saveState();document.getElementById('saveMsg').textContent='✅ Your code/notes saved on this device.'}
+function markCurrent(){if(!completed.includes(currentDay))completed.push(currentDay);saveState();updateLessonStatus();document.getElementById('saveMsg').textContent='🎉 Day '+currentDay+' marked complete!'}
+function renderSolutions(){let html='';days.forEach((d,i)=>{html+=`<div class="card" style="margin:10px 0"><h3>Day ${i+1}: ${d[1]}</h3><p><b>Hint:</b> ${hints[i]}</p><button class="btn" onclick="reveal(${i})">Show solution</button><div id="sol${i}" class="solution" hidden><p><b>Example solution:</b> Apne challenge ke hisaab se samajhkar modify karo.</p><pre></pre></div></div>`});document.getElementById('solutionList').innerHTML=html}
+function reveal(i){let box=document.getElementById('sol'+i);box.hidden=!box.hidden;box.querySelector('pre').textContent=days[i][4]}
+updateStats();renderTracker();renderLesson();
+</script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err => {
+      console.log("Service worker registration failed:", err);
+    });
+  });
+}
+</script>
+</body>
+</html>
