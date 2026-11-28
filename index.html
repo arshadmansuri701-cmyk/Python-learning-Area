@@ -9,37 +9,276 @@
  <link rel="apple-touch-icon" href="icon-192.png">
 <title>Python Learning Area — 30 Day Challenge</title>
 <style>
-:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263c;--text:#edf3ff;--muted:#9fb0c9;--line:#293a55;--accent:#69d5b1;--blue:#8bb8ff;--yellow:#ffd479;--red:#ff9292}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2e,#080e19 70%);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:25px 18px 20px;max-width:1000px;margin:auto} .eyebrow{color:var(--accent);font-weight:700;letter-spacing:1.5px;font-size:12px}
-h1{font-size:clamp(27px,6vw,40px);line-height:1.12;margin:8px 0}h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:0 0 6px}
-p{margin:7px 0;color:var(--muted)}.hero{background:linear-gradient(130deg,#1a3450,#14233a);border:1px solid #31516d;border-radius:22px;padding:18px;margin-top:18px}
-.wrap{max-width:1000px;margin:auto;padding:0 14px 40px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
-.stat strong{display:block;font-size:24px;color:var(--accent)}.stat span{color:var(--muted);font-size:12px}
-.progress{height:10px;background:#26364d;border-radius:20px;overflow:hidden;margin-top:10px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--blue));transition:width .2s}
-nav{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:#0b1220;z-index:3}
-nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 14px;font-weight:650;white-space:nowrap;cursor:pointer}
-nav button.active,.btn.primary{background:var(--accent);color:#082018;border-color:var(--accent)}
-.view{display:none}.view.active{display:block}
-.week-title{color:var(--blue);font-size:13px;font-weight:750;margin:20px 2px 9px;letter-spacing:.5px}
-.day{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-bottom:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
-.day.done{border-color:#397c69;background:#102b2a}.day small{color:var(--muted)}.day-title{font-weight:750}.day-actions{display:flex;gap:7px;align-items:center}
-.check{width:22px;height:22px;accent-color:var(--accent)}
-.tag{font-size:11px;color:var(--yellow);font-weight:700}
-button:focus,input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:2px}
-.lesson-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
-.challenge{border-left:3px solid var(--yellow);padding:10px 13px;background:#292719;border-radius:0 12px 12px 0;margin:14px 0}
-textarea{width:100%;min-height:110px;background:#08111e;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;font:13px/1.5 ui-monospace,monospace;resize:vertical}
-input[type=text]{width:100%;background:#08111e;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px}
-.solution{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#0c1727}
-.solution pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#07101b;padding:12px;border-radius:9px;color:#b9e7d8}
-.muted{color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.routine li{margin:7px 0;color:var(--muted)}.pill{display:inline-block;background:#20364b;color:var(--blue);padding:4px 9px;border-radius:30px;font-size:11px;font-weight:700}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
-@media(min-width:700px){.day-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.day{margin:0}.stats{max-width:600px}}
+
+<style>
+:root {
+  --bg: #f5f8ff;
+  --panel: #ffffff;
+  --panel2: #eff6ff;
+  --text: #172554;
+  --muted: #64748b;
+  --line: #dbeafe;
+  --accent: #2563eb;
+  --blue: #60a5fa;
+  --yellow: #d97706;
+  --red: #dc2626;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 system-ui, sans-serif;
+}
+
+header {
+  padding: 25px 18px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: clamp(27px, 6vw, 40px);
+  line-height: 1.12;
+  margin: 8px 0;
+}
+
+h2 { font-size: 21px; margin: 0 0 12px; }
+h3 { font-size: 17px; margin: 0 0 6px; }
+
+p { margin: 7px 0; color: var(--muted); }
+
+.hero {
+  background: linear-gradient(130deg, #dbeafe, #eff6ff);
+  border: 1px solid #bfdbfe;
+  border-radius: 22px;
+  padding: 18px;
+  margin-top: 18px;
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 14px 40px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.stat, .card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 3px 12px #1e40af0a;
+}
+
+.stat strong {
+  display: block;
+  font-size: 24px;
+  color: var(--accent);
+}
+
+.stat span { color: var(--muted); font-size: 12px; }
+
+.progress {
+  height: 10px;
+  background: #dbeafe;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  transition: width .2s;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  overflow: auto;
+  padding: 8px 0 14px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 3;
+}
+
+nav button, .btn {
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--accent);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+nav button.active, .btn.primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.view { display: none; }
+.view.active { display: block; }
+
+.week-title {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 750;
+  margin: 20px 2px 9px;
+  letter-spacing: .5px;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.day.done {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.day small { color: var(--muted); }
+.day-title { font-weight: 750; }
+
+.day-actions {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.check {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}
+
+.tag {
+  font-size: 11px;
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+button:focus, input:focus, textarea:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.lesson-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.challenge {
+  border-left: 3px solid var(--accent);
+  padding: 10px 13px;
+  background: #eff6ff;
+  border-radius: 0 12px 12px 0;
+  margin: 14px 0;
+}
+
+textarea, input[type=text] {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  padding: 12px;
+}
+
+textarea {
+  min-height: 110px;
+  font: 13px/1.5 ui-monospace, monospace;
+  resize: vertical;
+}
+
+.solution {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: #f8fbff;
+}
+
+.solution pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #eff6ff;
+  padding: 12px;
+  border-radius: 9px;
+  color: #1e40af;
+}
+
+.muted { color: var(--muted); }
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.routine li { margin: 7px 0; color: var(--muted); }
+
+.pill {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 4px 9px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 22px;
+}
+
+@media(min-width:700px) {
+  .day-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .day { margin: 0; }
+  .stats { max-width: 600px; }
+}
 </style>
+
 </head>
 <body>
 <header>
